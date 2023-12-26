@@ -1,0 +1,114 @@
+rule all:
+    input:
+        "data/fitresult.root",
+
+
+rule generate_toy:
+    output:
+        "data/toy_2016.root",
+        "data/toy_2017.root",
+        "data/toy_2018.root",
+    shell:
+        'root -q \'workflow/scripts/generate_toy.C("{output[0]}", "{output[1]}", "{output[2]}")\''
+
+
+rule fit_toy:
+    input:
+        "data/toy_2016.root",
+        "data/toy_2017.root",
+        "data/toy_2018.root",
+    output:
+        "data/fitresult.root",
+    shell:
+        'root -q \'workflow/scripts/fit_toy.C("{input[0]}", "{input[1]}", "{input[2]}", "{output}")\''
+
+
+# -------- 输入输出文件命名演示 --------
+# rule fit_toy:
+#     input:
+#         toy_2016="data/toy_2016.root",
+#         toy_2017="data/toy_2017.root",
+#         toy_2018="data/toy_2018.root",
+#     output:
+#         "data/fitresult.root",
+#     shell:
+#         "root -q 'workflow/scripts/fit_toy.C"
+#         '("{input.toy_2016}", "{input.toy_2017}", "{input.toy_2018}", "{output}")\''
+
+
+# -------- 通配符与expand()演示 --------
+# rule generate_toy:
+#     output:
+#         "data/toy_{year}.root",
+#     shell:
+#         'root -q \'workflow/scripts/generate_toy_single.C("{output}", "{wildcards.year}")\''
+# rule fit_toy:
+#     input:
+#         expand("data/toy_{year}.root", year=[2016, 2017, 2018]),
+#     output:
+#         "data/fitresult.root",
+#     shell:
+#         'root -q \'workflow/scripts/fit_toy.C("{input[0]}", "{input[1]}", "{input[2]}", "{output}")\''
+
+
+# -------- log和benchmark演示 --------
+# rule generate_toy:
+#     output:
+#         "data/toy_{year}.root",
+#     log:
+#         "logs/generate_toy/{year}.log",
+#     benchmark:
+#         "benchmarks/generate_toy/{year}.benchmark.txt"
+#     shell:
+#         "root -q 'workflow/scripts/generate_toy_single.C"
+#         '("{output}", "{wildcards.year}")\' | tee {log}'
+
+
+# rule fit_toy:
+#     input:
+#         expand("data/toy_{year}.root", year=[2016, 2017, 2018]),
+#     output:
+#         "data/fitresult.root",
+#     log:
+#         "logs/fit_toy.log",
+#     benchmark:
+#         "benchmarks/fit_toy.benchmark.txt"
+#     shell:
+#         "root -q 'workflow/scripts/fit_toy.C"
+#         '("{input[0]}", "{input[1]}", "{input[2]}", "{output}")\' | tee {log}'
+
+
+# -------- conda演示 --------
+# rule generate_toy:
+#     output:
+#         "data/toy_{year}.root",
+#     log:
+#         "logs/generate_toy/{year}.log",
+#     benchmark:
+#         "benchmarks/generate_toy/{year}.benchmark.txt"
+#     conda:
+#         "envs/analysis.yml"
+#     shell:
+#         "root -q 'workflow/scripts/generate_toy_single.C"
+#         '("{output}", "{wildcards.year}")\' | tee {log}'
+
+
+# rule fit_toy:
+#     input:
+#         expand("data/toy_{year}.root", year=[2016, 2017, 2018]),
+#     output:
+#         "data/fitresult.root",
+#     log:
+#         "logs/fit_toy.log",
+#     benchmark:
+#         "benchmarks/fit_toy.benchmark.txt"
+#     conda:
+#         "envs/analysis.yml"
+#     shell:
+#         "root -q 'workflow/scripts/fit_toy.C"
+#         '("{input[0]}", "{input[1]}", "{input[2]}", "{output}")\' | tee {log}'
+
+
+# -------- 导入(include)其他Snakefile演示 --------
+# include: "rules/generate_toy.smk"
+# include: "rules/fit_toy.smk"

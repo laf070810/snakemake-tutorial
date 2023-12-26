@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "generate_toy.C": "cpp",
+        "fit_toy.C": "cpp",
+        "generate_toy copy.C": "cpp",
+        "generate_toy_single.C": "cpp"
+    }
+}
