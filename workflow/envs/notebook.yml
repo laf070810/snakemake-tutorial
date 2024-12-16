@@ -1,0 +1,19 @@
+channels:
+  - conda-forge
+dependencies:
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - seaborn
+  - uproot
+  - awkward-pandas
+  - mplhep
+  - jupyter
+  - jupyterlab_code_formatter
+  - isort
+  - black
+  - jupyter-lsp
+  - jedi-language-server
+  - root=6.32
+  - lhcbstyle=0.1.0

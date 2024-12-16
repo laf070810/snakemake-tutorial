@@ -109,6 +109,6 @@ rule fit_toy:
 #         '("{input[0]}", "{input[1]}", "{input[2]}", "{output}")\' | tee {log}'
 
 
-# -------- 导入(include)其他Snakefile演示 --------
+# -------- 导入(include)其他Snakefile / 对脚本语言的特殊支持 / Jupyter notebook集成演示 --------
 # include: "rules/generate_toy.smk"
 # include: "rules/fit_toy.smk"
