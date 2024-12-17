@@ -42,6 +42,8 @@ rule fit_toy:
 #         "data/toy_{year}.root",
 #     shell:
 #         'root -q \'workflow/scripts/generate_toy_single.C("{output}", "{wildcards.year}")\''
+
+
 # rule fit_toy:
 #     input:
 #         expand("data/toy_{year}.root", year=[2016, 2017, 2018]),
